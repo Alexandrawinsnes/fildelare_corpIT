@@ -21,4 +21,51 @@ För att kunna logga in med ssh i min terminal i hostdator
 
  att Passwordauthentication har yes för att kunna ssh in till min server från min hostmaskin
 
+skickar in ssh public key
+ssh-copy-id alexandrawinsnes@192.168.1.24X
+
+i min hostmaskin vim ~/.ssh/config och lägger in 
+Host nfs_fildelare_dba26
+	Hostname 192.168.1.24X
+	User alexandrawinsnes
+	Port 22
+
+
+Eftersom att VMet bara ska agera som en NFS server behöver den inte ha så mycket minne och minskade därför mängden. 
+
+Vboxmanage modifyvm "nfs_fildelare_server" --memory 1024 --cpus 1 --vram 16
+
+
+VboxManage modifyvm "nfs_fildelare_server" --graphicscontroller vmsvga --accelerate3d off
+
+verify
+VboxManage showvminfo "nfs_fildelare_server" | grep -Ei 'memory|cpus|vram'
+
+
+
+sudo systemctl set-default multi-user.target
+
+
+Installation
+sudo dnf install -y nfs-utils
+sudo systemctl enable --now nfs-server
+
+
+Setup NFS
+skapa en mapp under /srv för att dela data
+
+
+sudo mkdir -p /srv/nfs/share
+sudo chown $USER:$USER /srv/nfs/share
+
+
+
+
+
+
+
+
+
+
+
 
