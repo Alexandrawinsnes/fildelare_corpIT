@@ -189,7 +189,20 @@ ls -ld /mnt/nfs/share
 
 
 
+## Resultat
+Nu ska min server och mina två klienter ha tillgång till samma mapp och därför kunna skapa filer, lägga filerna i denna mappen och att servern, klient 1 och klient 2 har tillgång att se dessa filer och läsa dom.
 
+Se nedan hur jag skapade filer, flytta dem och la in text
+
+Vi ser även i bilderna nedan att de kan se varandras filer och läsa filerna.
+
+
+
+![resultat](bilder/server.png)
+
+![resultat](bilder/klient1.png)
+
+![resultat](bilder/klient2.png)
 
 
 
