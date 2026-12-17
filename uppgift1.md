@@ -88,6 +88,48 @@ sudo chown $USER:$USER /srv/nfs/share
 
 ## Klona två VM som ska agera klienter
 
+Tar fram mina befintliga VM igen och klonar därefter nfs_fildelare_server två gånger. Viktigt att servern är avstängd för annars fungerar inte kloningen
+```bash
+VboxManage list vms
+
+VboxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient1" --registrer
+
+VboxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient2" --registrer
+```
+Loggar in via Virtualbox i båda mina nya VM för att ta fram IP nummer
+
+```bash
+ip a
+```
+
+Som tur var fick alla mina VM olika Ip adresser och jag behövde därför inte ändra något/uppdatera dom
+
+Loggar in på dessa via min hostmaskin
+```bash
+ssh alexandrawinsnes@192.168.1.242
+
+ssh alexandrawinsnes@192.168.1.243
+```
+
+
+## Loggar in i min server
+Öppnar sedan denna
+```bash
+sudo vim /etc/exports
+```
+Och lägger in detta med mina två klienters ip adress
+
+![sudo vim /etc/exports](bilder/Vim.png)
+
+
+
+
+
+
+
+
+och lägger in följande text
+
 
 
 
