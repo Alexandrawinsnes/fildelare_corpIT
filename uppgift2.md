@@ -9,7 +9,7 @@ brew install --cask vagrant
 
 ```
 
-![Kontrollera att vagrant är installerat](vagrant.png)
+![Kontrollera att vagrant är installerat](bilder/vagrant.png)
 
 
 
