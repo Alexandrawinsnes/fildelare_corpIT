@@ -108,7 +108,7 @@ Pingar till klienterna för att se att de faktiskt når varandra
 
 ```bash
 ping -c 192.168.56.50
-ping -c 192.168.1.60
+ping -c 192.168.56.60
 ```
 Båda svarade vilket betyder att det fungerar 
 

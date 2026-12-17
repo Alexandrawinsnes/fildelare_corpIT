@@ -10,7 +10,7 @@ Jag har skapat sex virtuella maskiner, de tre första är till uppgift 1 och de 
 ![Virtuella maskinerna i VirtualBox](bilder/Maskiner.png)
 
 
-## Dokummentation
+## Dokumentation
 Skapar repo fildelare_corpIT
 
 - Uppgift1.md - detaljerad dokummentation om hur jag gjorde uppgift 1
