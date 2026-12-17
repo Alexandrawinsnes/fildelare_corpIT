@@ -199,11 +199,11 @@ Vi ser även i bilderna nedan att de kan se varandras filer och läsa filerna.
 
 
 
-![resultat](bilder/server.png)
+![resultat](bilder/servern.png)
 
-![resultat](bilder/klient1.png)
+![resultat](bilder/klienten1.png)
 
-![resultat](bilder/klient2.png)
+![resultat](bilder/klienten2.png)
 
 
 Jag bytte hostname på min server och klienter för att tydligt kunna se vilken jag är inne på
