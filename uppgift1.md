@@ -7,7 +7,7 @@ För att få fram befintliga VM
 VBoxManage list vms
 ```
 
-Klona befinitligt VM
+Klona befinitligt VMi
 ```bash
 VboxManage clonevm "nfs_server_dba26" --name "nfs_fildelare_server" --register
 ```
@@ -100,15 +100,16 @@ sudo chown $USER:$USER /srv/nfs/share
 
 ## Klona två VM som ska agera klienter
 
-Tar fram mina befintliga VM igen och klonar därefter nfs_fildelare_server två gånger. Viktigt att servern är avstängd för annars fungerar inte kloningen
+Jag skapade mina två klienter genom att klona servern jag skapat för uppgiften. Viktigt att servern är avstängd för annars fungerar inte kloningen. Jag gjorde en länkad klon från en snapshot. (Fick i detta moment hjälp av AI för att kunna genomföra en länkad kloning)
 ```bash
-VboxManage list vms
+Vboxanage snapshot "nfs_fildelare_server" take "bas"
 
-VboxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient1" --register
+VboxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient1" --snapshot "bas" --options link --register
 
-VboxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient2" --register
+VboxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient2" --snapshot "bas" --options link --register
 ```
 Loggar in via Virtualbox i båda mina nya VM för att ta fram IP nummer
+
 ```bash
 ip a
 ```
@@ -205,6 +206,11 @@ Vi ser även i bilderna nedan att de kan se varandras filer och läsa filerna.
 ![resultat](bilder/klient2.png)
 
 
+Jag bytte hostname på min server och klienter för att tydligt kunna se vilken jag är inne på
+
+```bash
+sudo hostnamectl set-hostname nfs-fildelare-server
+```
 
 
 
