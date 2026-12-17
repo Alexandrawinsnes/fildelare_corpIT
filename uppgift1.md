@@ -112,8 +112,10 @@ ssh alexandrawinsnes@192.168.1.243
 ```
 
 
-## Loggar in i min server
-Öppnar sedan denna
+## Fortsättning på skapar mapp och delar med klienterna
+Jag loggar in på min server
+
+Sedan öppnar jag denna för att ställa in vilken mapp som servern ska dela med klienterna
 ```bash
 sudo vim /etc/exports
 ```
@@ -121,19 +123,37 @@ Och lägger in detta med mina två klienters ip adress
 
 ![sudo vim /etc/exports](bilder/Vim.png)
 
+Sedan behöver jag aktivera delningen av mappen, detta görs genom
+```bash
+sudo exports -ra
+sudo exports -r
+```
+
+```bash
+sudp firewall-cmd --permanent --add-servce=nfs
+sudo firewall-cmd --reload
+
+sudo firewall-cmd --info-service=nfs
+```
 
 
+## SSH in till båda mina klient VM
 
+Installera nfs
+```bash
+sudo dnf install -y nfs-utils
+sudo mkdir -p /mnt/nfs/share
+	# lägger in serverns ip adress
+sudo mount -t nfs 192.168.1.242:/srv/nfs/share /mnt/nfs/share
+```
 
+Gör detta permanent genom att gå in i /etc/fstab
+```bash
+sudo vim /etc/fstab
+```
+Lägger in detta i filen, ip adressen ska vara för servern
 
-
-
-och lägger in följande text
-
-
-
-
-
+![sudp vim /etc/fstab](bilder/fstab.png)
 
 
 
