@@ -13,11 +13,11 @@ Jag har skapat sex virtuella maskiner, de tre första är till uppgift 1 och de 
 ## Dokummentation
 Skapar repo fildelare_corpIT
 
-Uppgift1.md - detaljerad dokummentation om hur jag gjorde uppgift 1
+- Uppgift1.md - detaljerad dokummentation om hur jag gjorde uppgift 1
 
-Uppgift2.md - detaljerad dokummentation om hur jag gjorde uppgift 2
+- Uppgift2.md - detaljerad dokummentation om hur jag gjorde uppgift 2
 
-Reflektioner.md - noterat lärdomar och svårigheter
+- Reflektioner.md - noterat lärdomar och svårigheter
 
 
 ## Uppgift 1 - NFS server och Linuxklienter
@@ -27,6 +27,11 @@ Jag är inloggad på min server och här kan vi se att mappen /srv/nfs/share del
 
 ![Visar mappen som delas med klienterna](bilder/exportfs.png)
 
+Jag testade därifrån att skapa och flytta filer till den delade mappen
+
+Exempel från klient2
+
+![Resultat](bilder/klienten2.png)
 
 
 
