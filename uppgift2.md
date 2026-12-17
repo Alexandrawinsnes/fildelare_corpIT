@@ -3,7 +3,9 @@
 ## Använd vagrant i din hostmaskin för att spinna upp 3st VM, en server och två klienter
 
 
-## Installationen av vagrant hade jag gjort sedan tidigare och kontrollerat att vagrant är installerat
+
+## Installation
+Installationen av vagrant hade jag gjort sedan tidigare och kontrollerat att vagrant är installerat
 
 ```bash
 
@@ -14,6 +16,7 @@ vagrant --version
 ```
 
 
+Detta visar att vagrant är installerat
 ![Kontrollera att vagrant är installerat](bilder/vagrant.png)
 
 
@@ -30,7 +33,7 @@ touch Vagrantfile
 ```
 
 
-## Skapa en server och två klienter
+## Skapar en server och två klienter
 ```ruby
 Vagrant.configure("2") do |config|
     config.vm.box = "oraclelinux/10-aarch64"
@@ -72,6 +75,46 @@ Vagrant.configure("2") do |config|
     end
 
 end
+```
+
+## Starta maskinerna
+Ser till att jag står i min Mapp vagrant där Vagrantfile finns
+Jag skriver sedan detta för att maskinerna ska skapas och starta
+
+```bash
+vagrant up
+```
+
+Kontrollerar status genom att
+
+```bash
+vagrant status
+```
+
+Alla tre jag skapade visas nu som running
+![vagrant status](bilder/status.png)
+
+
+## Testa att servern når klienterna
+Loggar först in på servern
+
+```bash
+vagrant ssh nfs-server-iac
+```
+
+Pingar till klienterna för att se att de faktiskt når varandra
+
+```bash
+ping -c 192.168.56.50
+ping -c 192.168.1.60
+```
+Båda svarade vilket betyder att det fungerar 
+Jag stoppar ping med Ctrl+C
+
+## Ta bort serven och de två klienterna
+
+```bash
+vagrant destroy -f
 ```
 
 
