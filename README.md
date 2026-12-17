@@ -7,7 +7,7 @@ Syftet mmed denna uppgift är att applicera mina kunskaper inom Linux för att k
 ## Översikt
 Jag har skapat sex virtuella maskiner, de tre första är till uppgift 1 och de tre sista är för uppgift 2.
 
-![Virtuella maskinerna i VirtualBox](Bilder/Maskiner.png)
+![Virtuella maskinerna i VirtualBox](bilder/Maskiner.png)
 
 
 ## Dokummentation
