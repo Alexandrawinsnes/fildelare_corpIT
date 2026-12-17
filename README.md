@@ -7,7 +7,7 @@ Syftet mmed denna uppgift är att applicera mina kunskaper inom Linux för att k
 ## Översikt
 Jag har skapat sex virtuella maskiner, de tre första är till uppgift 1 och de tre sista är för uppgift 2.
 
-![Virtuella maskinerna i VirtualBox](Bilder/Maskiner)
+![Virtuella maskinerna i VirtualBox](Bilder/Maskiner.png)
 
 
 ## Dokummentation
@@ -25,7 +25,7 @@ Skapar en server och två klienter som kan dela filer med varandra
 
 Jag är inloggad på min server och här kan vi se att mappen /srv/nfs/share delas med de två klienterna. Det är klienternas IP-adresser som visas i bilden nedan.
 
-![Visar mappen som delas med klienterna](bilder/exportfs)
+![Visar mappen som delas med klienterna](bilder/exportfs.png)
 
 
 
