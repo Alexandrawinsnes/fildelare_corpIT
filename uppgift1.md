@@ -153,9 +153,28 @@ sudo vim /etc/fstab
 ```
 Lägger in detta i filen, ip adressen ska vara för servern
 
-![sudp vim /etc/fstab](bilder/fstab.png)
+![sudo vim /etc/fstab](bilder/fstab.png)
 
+## Delar med gruppen
 
+Detta göra inne i servern och båda klienterna
+```bash
+sudo groupadd -g 2000 nfsusers
+sudo usermod -aG nfsusers alexandrawinsnes
+```
+
+Inne i servern görs detta
+```bash
+sudo chgrp -R nfsusers /srv/nfs/share
+sudo chmod -R 775 /srv/nfs/share
+sudo chmod g+s share
+```
+Ett exempel från klient 1
+```bash
+ls -id /mnt/nfs/share
+```
+
+![fstab](bilder/fstab.png)
 
 
 
