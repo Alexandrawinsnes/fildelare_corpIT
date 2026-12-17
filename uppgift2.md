@@ -24,6 +24,7 @@ Detta visar att vagrant är installerat
 ## Startar upp Visual Code Studio
 Öppnar upp mapp och väljer fildelare_corpIT, väljer "yes i trust authors" för att kunna genomföra ändringar via terminalen.
 
+
 Jag öppnar sedan upp terminalen och skapar en mapp "vagrant" och även en fil "Vagrantfile"
 
 ```bash
@@ -78,7 +79,8 @@ end
 ```
 
 ## Starta maskinerna
-Ser till att jag står i min Mapp vagrant där Vagrantfile finns
+Jag ser till att jag står i min mapp vagrant där Vagrantfile finns
+
 Jag skriver sedan detta för att maskinerna ska skapas och starta
 
 ```bash
@@ -109,6 +111,7 @@ ping -c 192.168.56.50
 ping -c 192.168.1.60
 ```
 Båda svarade vilket betyder att det fungerar 
+
 Jag stoppar ping med Ctrl+C
 
 ## Ta bort serven och de två klienterna
