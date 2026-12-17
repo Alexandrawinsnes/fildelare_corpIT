@@ -25,30 +25,42 @@ ip a
 
 Jag öppnade sedan min terminal i hostdatorn för att ssh in i min nfs_fildelare_server
 
-ssh alexandrawinsnes@192.168.1.24X
+ssh alexandrawinsnes@192.168.1.242
 
 
-----
-För att kunna logga in med ssh i min terminal i hostdator 
+## SSH
+För att kunna logga in i min server va SSH gör jag detta
+
+Tillåter lösenordsinloggning
+Passwordauthentication ska vara inställd på yes för att kunna ssh in till min server från min hostmaskin
 
 
- att Passwordauthentication har yes för att kunna ssh in till min server från min hostmaskin
-----
-
----
 skickar in ssh public key
-ssh-copy-id alexandrawinsnes@192.168.1.24X
 
-i min hostmaskin vim ~/.ssh/config och lägger in 
-Host nfs_fildelare_dba26
-	Hostname 192.168.1.24X
+Detta gör jag i min hostdator
+ ```bash
+ssh-copy-id alexandrawinsnes@192.168.1.242
+```
+
+Sedan kör jag detta och lägger in följande
+```bash
+vim ~/.ssh/config
+ ```
+
+Host nfs_fildelare_server
+	Hostname 192.168.1.242
 	User alexandrawinsnes
 	Port 22
---
+
+Detta gör att jag nu kan asnluta till min server genom att skriva detta
+```bash
+ssh nfs_fildelare_server
+```
 
 
-## Minska utrymme på mitt VM
-Eftersom att VMet bara ska agera som en NFS server behöver den inte ha så mycket utrymme och därför minskade jag det. 
+
+## Minska minne på min VM
+Eftersom att VMet bara ska agera som en NFS server behöver den inte ha så mycket minne och därför minskade jag det. 
 
 ```bash
 VboxManage modifyvm "nfs_fildelare_server" --memory 1024 --cpus 1 --vram 16
@@ -97,7 +109,6 @@ VboxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient1" --regis
 VboxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient2" --register
 ```
 Loggar in via Virtualbox i båda mina nya VM för att ta fram IP nummer
-
 ```bash
 ip a
 ```
@@ -106,9 +117,9 @@ Som tur var fick alla mina VM olika Ip adresser och jag behövde därför inte �
 
 Loggar in på dessa via min hostmaskin
 ```bash
-ssh alexandrawinsnes@192.168.1.242
-
 ssh alexandrawinsnes@192.168.1.243
+
+ssh alexandrawinsnes@192.168.1.244
 ```
 
 
