@@ -42,6 +42,6 @@ Vagrant up för att skapa och starta maskinerna
 
 I bilden nedan ser vi att jag har tre maskiner som står som running, detta efter maskinerna är skapade och jag kört "vagrant status"
 
-![Running](bilder/vagrantstatus)
+![Running](bilder/vagrantstatus.png)
 
 
