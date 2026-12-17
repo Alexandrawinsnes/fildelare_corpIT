@@ -51,7 +51,7 @@ Host nfs_fildelare_dba26
 Eftersom att VMet bara ska agera som en NFS server behöver den inte ha så mycket utrymme och därför minskade jag det. 
 
 ```bash
-Vboxmanage modifyvm "nfs_fildelare_server" --memory 1024 --cpus 1 --vram 16
+VboxManage modifyvm "nfs_fildelare_server" --memory 1024 --cpus 1 --vram 16
 
 VboxManage modifyvm "nfs_fildelare_server" --graphicscontroller vmsvga --accelerate3d off
 
@@ -92,9 +92,9 @@ Tar fram mina befintliga VM igen och klonar därefter nfs_fildelare_server två 
 ```bash
 VboxManage list vms
 
-VboxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient1" --registrer
+VboxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient1" --register
 
-VboxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient2" --registrer
+VboxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient2" --register
 ```
 Loggar in via Virtualbox i båda mina nya VM för att ta fram IP nummer
 
@@ -125,12 +125,12 @@ Och lägger in detta med mina två klienters ip adress
 
 Sedan behöver jag aktivera delningen av mappen, detta görs genom
 ```bash
-sudo exports -ra
-sudo exports -r
+sudo exportfs -ra
+sudo exportfs -r
 ```
 
 ```bash
-sudp firewall-cmd --permanent --add-servce=nfs
+sudo firewall-cmd --permanent --add-service=nfs
 sudo firewall-cmd --reload
 
 sudo firewall-cmd --info-service=nfs
@@ -167,14 +167,14 @@ Inne i servern görs detta
 ```bash
 sudo chgrp -R nfsusers /srv/nfs/share
 sudo chmod -R 775 /srv/nfs/share
-sudo chmod g+s share
+sudo chmod g+s share /srv/nfs/share
 ```
 Ett exempel från klient 1
 ```bash
-ls -id /mnt/nfs/share
+ls -ld /mnt/nfs/share
 ```
 
-![fstab](bilder/fstab.png)
+![klient1](bilder/exempel.png)
 
 
 
