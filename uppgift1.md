@@ -12,7 +12,6 @@ VBoxManage clonevm "nfs_server_dba26" --name "nfs_fildelare_server" --register
 ```
 
 
-
 ## Logga in med SSH
 
 Loggar in på min klonade VM inne i virtualbox för att få fram ip adressen till mitt nya vm. Eftersom att jag ska skapa två ytterligare vm med två nya ip adresser såg jag till att spara denna för att lätt komma åt den. 
@@ -38,43 +37,38 @@ vim ~/.ssh/config
 ![vim ~/.ssh/config](bilder/bild.png)
 
 
+
 ## Minska minne på min VM
 Eftersom att VMet bara ska agera som en NFS server behöver den inte ha så mycket minne och därför minskade jag det. 
 
 ```bash
 VBoxManage modifyvm "nfs_fildelare_server" --memory 1024 --cpus 1 --vram 16
-
 VBoxManage modifyvm "nfs_fildelare_server" --graphicscontroller vmsvga --accelerate3d off
-
 VBoxManage showvminfo "nfs_fildelare_server" | grep -Ei 'memory|cpus|vram'
 ```
-
-
-
-## 
+ 
+Detta görs i min hostdator för att starta VM:et i bakgrunden
 ```bash
 VBoxManage startvm "nfs_fildelare_server" --type headless
 ```
+Därefter när jag är inloggad i min server och ställde in att VM ska starta i textläge, detta för att det sparar minne
 ```bash
 sudo systemctl set-default multi-user.target
 ```
 
 
-## Installation
+## Installation och skapar den delade mappen
 Installerar NFS och startar den
 ```bash
 sudo dnf install -y nfs-utils
 sudo systemctl enable --now nfs-server
 ```
----
-## Skapar en mapp
-Denna mapp ska delas med mina två klienter
 
+Denna mapp ska delas med mina två klienter
 ```bash
 sudo mkdir -p /srv/nfs/share
 sudo chown $USER:$USER /srv/nfs/share
 ```
----
 
 
 ## Klona två VM som ska agera klienter
@@ -82,16 +76,14 @@ sudo chown $USER:$USER /srv/nfs/share
 Jag skapade mina två klienter genom att klona servern jag skapat för uppgiften. Viktigt att servern är avstängd för annars fungerar inte kloningen. Jag gjorde en länkad klon från en snapshot. (Fick i detta moment hjälp av AI för att kunna genomföra en länkad kloning)
 ```bash
 VBoxManage snapshot "nfs_fildelare_server" take "bas"
-
 VBoxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient1" --snapshot "bas" --options link --register
-
 VBoxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient2" --snapshot "bas" --options link --register
 ```
 
+Tar fram IP adresserna för mina klienter genom ip a i VirtualBox. Som tur var fick alla mina VM olika Ip adresser och jag behövde därför inte ändra något/uppdatera dom
 
-Tar fram IP adresserna för mina klienter genom ip a.Som tur var fick alla mina VM olika Ip adresser och jag behövde därför inte ändra något/uppdatera dom
 
-Loggar in på dessa via min hostmaskin
+Jag kan nu logga in på dessa via min hostmaskin
 ```bash
 ssh alexandrawinsnes@192.168.1.243
 
@@ -99,48 +91,45 @@ ssh alexandrawinsnes@192.168.1.244
 ```
 
 
-## Fortsättning på skapar mapp och delar med klienterna
-Jag loggar in på min server
-
-Sedan öppnar jag denna för att ställa in vilken mapp som servern ska dela med klienterna
+## Delar mappen med mina klienter
+Jag loggar in på min server och ställer in att mina klienter får tillgång till mappen med klienternas IP-adresser
 ```bash
 sudo vim /etc/exports
 ```
-Och lägger in detta med mina två klienters ip adress
 
 ![sudo vim /etc/exports](bilder/Vim.png)
 
-Sedan behöver jag aktivera delningen av mappen, detta görs genom
+
+Sedan aktiverar jag delningen av mappen
 ```bash
 sudo exportfs -ra
 sudo exportfs -v
 ```
 
+Öppnar brandväggen för NFS
 ```bash
 sudo firewall-cmd --permanent --add-service=nfs
 sudo firewall-cmd --reload
-
 sudo firewall-cmd --info-service=nfs
 ```
 
 
-## SSH in till båda mina klient VM
-
-Installera nfs
+## Lägger till mappen från klienternas håll
+Installera nfs, IP-adressen tillör servern
 ```bash
 sudo dnf install -y nfs-utils
 sudo mkdir -p /mnt/nfs/share
-	# lägger in serverns ip adress
 sudo mount -t nfs 192.168.1.242:/srv/nfs/share /mnt/nfs/share
 ```
 
-Gör detta permanent genom att gå in i /etc/fstab
+Gör detta permanent genom att gå in i /etc/fstab och lägger till det nedan
 ```bash
 sudo vim /etc/fstab
 ```
-Lägger in detta i filen, ip adressen ska vara för servern
 
 ![sudo vim /etc/fstab](bilder/fstab.png)
+
+
 
 ## Delar med gruppen
 
@@ -150,17 +139,17 @@ sudo groupadd -g 2000 nfsusers
 sudo usermod -aG nfsusers alexandrawinsnes
 ```
 
-Inne i servern görs detta
+Detta görs endast Inne i servern
 ```bash
 sudo chgrp -R nfsusers /srv/nfs/share
 sudo chmod -R 775 /srv/nfs/share
 sudo chmod g+s /srv/nfs/share
 ```
+
 Ett exempel från klient 1
 ```bash
 ls -ld /mnt/nfs/share
 ```
-
 ![klient1](bilder/exempel.png)
 
 
