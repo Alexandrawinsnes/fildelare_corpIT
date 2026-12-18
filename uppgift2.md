@@ -17,7 +17,7 @@ Detta visar att vagrant är installerat
 
 
 
-## Startar upp Visual Code Studio
+## Startar upp Visual Studio Code
 Öppnar upp mapp och väljer fildelare_corpIT, väljer "yes i trust authors" för att kunna genomföra ändringar via terminalen.
 
 
