@@ -7,16 +7,16 @@ För att få fram befintliga VM
 VBoxManage list vms
 ```
 
-Klona befinitligt VMi
+Klona befintligt VM
 ```bash
-VboxManage clonevm "nfs_server_dba26" --name "nfs_fildelare_server" --register
+VBoxManage clonevm "nfs_server_dba26" --name "nfs_fildelare_server" --register
 ```
 
 
 
 ## Ta fram ip adressen
 
-Loggar sedan in på min klonade VM inne i virtualbox för att få fram ip adressen till mitt nya vm. Eftersom att jag ska skapa två yttligare vm med två nya ip adresser såg jag till att spara denna för att lätt komma åt den.
+Loggar sedan in på min klonade VM inne i virtualbox för att få fram ip adressen till mitt nya vm. Eftersom att jag ska skapa två ytterligare vm med två nya ip adresser såg jag till att spara denna för att lätt komma åt den.
 
 Få fram ip adressen genom att köra 
 ```bash
@@ -29,10 +29,10 @@ ssh alexandrawinsnes@192.168.1.242
 
 
 ## SSH
-För att kunna logga in i min server va SSH gör jag detta
+För att kunna logga in i min server via SSH gör jag detta
 
 Tillåter lösenordsinloggning
-Passwordauthentication ska vara inställd på yes för att kunna ssh in till min server från min hostmaskin
+PasswordAuthentication ska vara inställd på yes för att kunna ssh in till min server från min hostmaskin
 
 
 skickar in ssh public key
@@ -63,18 +63,18 @@ ssh nfs_fildelare_server
 Eftersom att VMet bara ska agera som en NFS server behöver den inte ha så mycket minne och därför minskade jag det. 
 
 ```bash
-VboxManage modifyvm "nfs_fildelare_server" --memory 1024 --cpus 1 --vram 16
+VBoxManage modifyvm "nfs_fildelare_server" --memory 1024 --cpus 1 --vram 16
 
-VboxManage modifyvm "nfs_fildelare_server" --graphicscontroller vmsvga --accelerate3d off
+VBoxManage modifyvm "nfs_fildelare_server" --graphicscontroller vmsvga --accelerate3d off
 
-VboxManage showvminfo "nfs_fildelare_server" | grep -Ei 'memory|cpus|vram'
+VBoxManage showvminfo "nfs_fildelare_server" | grep -Ei 'memory|cpus|vram'
 ```
 
 
 
 ## 
 ```bash
-VboxManage startvm "nfs_fildelare_server" --type headless
+VBoxManage startvm "nfs_fildelare_server" --type headless
 ```
 ```bash
 sudo systemctl set-default multi-user.target
@@ -102,11 +102,11 @@ sudo chown $USER:$USER /srv/nfs/share
 
 Jag skapade mina två klienter genom att klona servern jag skapat för uppgiften. Viktigt att servern är avstängd för annars fungerar inte kloningen. Jag gjorde en länkad klon från en snapshot. (Fick i detta moment hjälp av AI för att kunna genomföra en länkad kloning)
 ```bash
-Vboxanage snapshot "nfs_fildelare_server" take "bas"
+VBoxManage snapshot "nfs_fildelare_server" take "bas"
 
-VboxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient1" --snapshot "bas" --options link --register
+VBoxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient1" --snapshot "bas" --options link --register
 
-VboxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient2" --snapshot "bas" --options link --register
+VBoxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient2" --snapshot "bas" --options link --register
 ```
 Loggar in via Virtualbox i båda mina nya VM för att ta fram IP nummer
 
@@ -179,7 +179,7 @@ Inne i servern görs detta
 ```bash
 sudo chgrp -R nfsusers /srv/nfs/share
 sudo chmod -R 775 /srv/nfs/share
-sudo chmod g+s share /srv/nfs/share
+sudo chmod g+s /srv/nfs/share
 ```
 Ett exempel från klient 1
 ```bash
