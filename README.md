@@ -19,6 +19,7 @@ Skapar repo fildelare_corpIT
 
 - Reflektioner.md - noterat lärdomar och svårigheter
 
+- ReadME-md - Highlights
 
 ## Uppgift 1 - NFS server och Linuxklienter
 - Skapar en server och två klienter som kan dela filer med varandra
@@ -29,7 +30,7 @@ Jag är inloggad på min server och här kan vi se att mappen /srv/nfs/share del
 
 - Jag testade därifrån att skapa och flytta filer till den delade mappen
 
-Exempel från klient2
+Exempel från klient 2
 
 ![Resultat](bilder/klienten2.png)
 
