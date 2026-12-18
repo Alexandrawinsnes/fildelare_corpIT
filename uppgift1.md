@@ -1,7 +1,6 @@
 # Uppgift 1 - NFS server och Linuxklienter
 
 ## Skapa en VM som ska agera NFS server och två VM som ska vara klienter
-
 För att få fram befintliga VM
 ```bash
 VBoxManage list vms
@@ -14,49 +13,29 @@ VBoxManage clonevm "nfs_server_dba26" --name "nfs_fildelare_server" --register
 
 
 
-## Ta fram ip adressen
+## Logga in med SSH
 
-Loggar sedan in på min klonade VM inne i virtualbox för att få fram ip adressen till mitt nya vm. Eftersom att jag ska skapa två ytterligare vm med två nya ip adresser såg jag till att spara denna för att lätt komma åt den.
-
-Få fram ip adressen genom att köra 
+Loggar in på min klonade VM inne i virtualbox för att få fram ip adressen till mitt nya vm. Eftersom att jag ska skapa två ytterligare vm med två nya ip adresser såg jag till att spara denna för att lätt komma åt den. 
 ```bash
 ip a
 ```
 
-Jag öppnade sedan min terminal i hostdatorn för att ssh in i min nfs_fildelare_server
-
-ssh alexandrawinsnes@192.168.1.242
-
-
-## SSH
-För att kunna logga in i min server via SSH gör jag detta
-
-Tillåter lösenordsinloggning
-PasswordAuthentication ska vara inställd på yes för att kunna ssh in till min server från min hostmaskin
-
-
-skickar in ssh public key
-
-Detta gör jag i min hostdator
- ```bash
-ssh-copy-id alexandrawinsnes@192.168.1.242
+Fortsatt inloggad i servern via virtualbox gick jag in /etc/ssh/sshd_config för att ändra PasswordAuthentication till "yes" och startade därefter om
+```bash
+sudo vim /etc/ssh/sshd_config
+sudo systemctl restart sshd
 ```
 
-Sedan kör jag detta och lägger in följande
+Jag öppnar sedan min terminal i hostdatorn och loggar in på min server
+```bash
+ssh alexandrawinsnes@192.168.1.242
+```
+
+Jag går sedan tillbaka till min terminal i hostdatorn för att inte behöva skriva in IP-numret vid inloggning
 ```bash
 vim ~/.ssh/config
- ```
-
-Host nfs_fildelare_server
-	Hostname 192.168.1.242
-	User alexandrawinsnes
-	Port 22
-
-Detta gör att jag nu kan asnluta till min server genom att skriva detta
-```bash
-ssh nfs_fildelare_server
 ```
-
+![vim ~/.ssh/config](bilder/bild.png)
 
 
 ## Minska minne på min VM
@@ -108,13 +87,9 @@ VBoxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient1" --snaps
 
 VBoxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient2" --snapshot "bas" --options link --register
 ```
-Loggar in via Virtualbox i båda mina nya VM för att ta fram IP nummer
 
-```bash
-ip a
-```
 
-Som tur var fick alla mina VM olika Ip adresser och jag behövde därför inte ändra något/uppdatera dom
+Tar fram IP adresserna för mina klienter genom ip a.Som tur var fick alla mina VM olika Ip adresser och jag behövde därför inte ändra något/uppdatera dom
 
 Loggar in på dessa via min hostmaskin
 ```bash
