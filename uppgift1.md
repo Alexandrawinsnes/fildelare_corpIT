@@ -25,12 +25,12 @@ sudo vim /etc/ssh/sshd_config
 sudo systemctl restart sshd
 ```
 
-Jag öppnar sedan min terminal i hostdatorn och loggar in på min server
+Jag öppnar sedan min terminal och loggar in på min server
 ```bash
 ssh alexandrawinsnes@192.168.1.242
 ```
 
-Jag går sedan tillbaka till min terminal i hostdatorn för att inte behöva skriva in IP-numret vid inloggning
+Jag går sedan tillbaka till min terminal i hostdatorn (jag är nu inte inloggad i serverm)för att inte behöva skriva in IP-numret vid inloggning
 ```bash
 vim ~/.ssh/config
 ```
@@ -39,7 +39,7 @@ vim ~/.ssh/config
 
 
 ## Minska minne på min VM
-Eftersom att VMet bara ska agera som en NFS server behöver den inte ha så mycket minne och därför minskade jag det. 
+Eftersom att VMet bara ska agera som en NFS server behöver den inte ha så mycket minne och därför minskade jag det genom att köra det nedan i min hostdator 
 
 ```bash
 VBoxManage modifyvm "nfs_fildelare_server" --memory 1024 --cpus 1 --vram 16
@@ -80,10 +80,14 @@ VBoxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient1" --snaps
 VBoxManage clonevm "nfs_fildelare_server" --name "nfs_fildelare_klient2" --snapshot "bas" --options link --register
 ```
 
-Tar fram IP adresserna för mina klienter genom ip a i VirtualBox. Som tur var fick alla mina VM olika Ip adresser och jag behövde därför inte ändra något/uppdatera dom
+Tar fram IP adresserna för mina klienter genom 
+```bash
+ip a 
+```
+i VirtualBox. Som tur var fick alla mina VM olika Ip adresser och jag behövde därför inte ändra något/uppdatera dom
 
 
-Jag kan nu logga in på dessa via min hostmaskin
+Jag kan nu logga in på dessa via terminal i min hostmaskin
 ```bash
 ssh alexandrawinsnes@192.168.1.243
 
@@ -133,7 +137,7 @@ sudo vim /etc/fstab
 
 ## Delar med gruppen
 
-Detta göra inne i servern och båda klienterna
+Detta görs inne i servern och båda klienterna
 ```bash
 sudo groupadd -g 2000 nfsusers
 sudo usermod -aG nfsusers alexandrawinsnes
@@ -159,8 +163,20 @@ Nu ska min server och mina två klienter ha tillgång till samma mapp och därf�
 
 Se nedan hur jag skapade filer, flytta dem och la in text
 
-Vi ser även i bilderna nedan att de kan se varandras filer och läsa filerna.
+Vi ser även i bilderna nedan att de kan se varandras filer och läsa filerna, skapa egna filer som de andra kan se
 
+
+Dessa använde jag mig av för att se att delningen fungerade
+```bash
+Här ser vi att mappen delas med gruppen, nfsusers
+ls -ld /mnt/nfs/share
+
+Här ser vi alla filer som skapats i mappen, av andvändaren själv och de andra
+ls -l /mnt/nfs/share
+
+Här ser vi att vi kan se vad servern lagt in i filen
+cat /mnt/nfs/share/servet.txt
+```
 
 
 ![resultat](bilder/servern.png)
@@ -175,7 +191,5 @@ Jag bytte hostname på min server och klienter för att tydligt kunna se vilken 
 ```bash
 sudo hostnamectl set-hostname nfs-fildelare-server
 ```
-
-
 
 
