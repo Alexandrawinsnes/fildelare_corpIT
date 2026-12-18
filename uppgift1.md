@@ -138,7 +138,7 @@ Och lägger in detta med mina två klienters ip adress
 Sedan behöver jag aktivera delningen av mappen, detta görs genom
 ```bash
 sudo exportfs -ra
-sudo exportfs -r
+sudo exportfs -v
 ```
 
 ```bash
